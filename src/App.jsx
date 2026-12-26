@@ -26,7 +26,6 @@ export default function App() {
         <Route path="/habits" element={<HabitsPage />} />
         <Route path="/todos" element={<TodosPage />} />
         <Route path="/chores" element={<ChoresPage />} />
-        <Route path="/habits" element={<HabitsPage />} />
         <Route path="/shopping" element={<ShoppingPage />} />
         <Route path="/meals" element={<MealsPage />} />
       </Route>

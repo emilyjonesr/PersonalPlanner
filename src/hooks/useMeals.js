@@ -91,7 +91,7 @@ export default function useMeals() {
         for (const ing of recipe.ingredients) {
           const key = ing.name.toLowerCase();
           if (!ingredients[key]) {
-            ingredients[key] = { name: ing.name, qty: ing.qty, unit: ing.unit };
+            ingredients[key] = { id: `ing:${key}`, name: ing.name, qty: ing.qty, unit: ing.unit };
           }
         }
       }
@@ -103,7 +103,12 @@ export default function useMeals() {
     const items = Object.values(ingredients).filter(
       (i) => !overrides.removed.includes(i.name.toLowerCase()),
     );
-    return [...items, ...(overrides.added || [])];
+    const order = overrides.order || [];
+    const rank = (item) => {
+      const i = order.indexOf(item.id);
+      return i === -1 ? order.length : i; // new items go last
+    };
+    return [...items, ...(overrides.added || [])].sort((a, b) => rank(a) - rank(b));
   }, [plan, recipes, groceryOverrides, weekKey]);
 
   const removeGroceryItem = useCallback(
@@ -113,6 +118,7 @@ export default function useMeals() {
         return {
           ...prev,
           [weekKey]: {
+            ...current,
             removed: [...current.removed, name.toLowerCase()],
             added: current.added.filter(
               (item) => item.name.toLowerCase() !== name.toLowerCase(),
@@ -129,12 +135,23 @@ export default function useMeals() {
       setGroceryOverrides((prev) => ({
         ...prev,
         [weekKey]: {
+          ...prev[weekKey],
           removed: prev[weekKey]?.removed || [],
           added: [
             ...(prev[weekKey]?.added || []),
             { id: genId(), name, qty: '', unit: '' },
           ],
         },
+      }));
+    },
+    [setGroceryOverrides, weekKey],
+  );
+
+  const reorderGroceryItems = useCallback(
+    (order) => {
+      setGroceryOverrides((prev) => ({
+        ...prev,
+        [weekKey]: { removed: [], added: [], ...prev[weekKey], order },
       }));
     },
     [setGroceryOverrides, weekKey],
@@ -154,5 +171,6 @@ export default function useMeals() {
     clearMeal,
     removeGroceryItem,
     addGroceryItem,
+    reorderGroceryItems,
   };
 }

@@ -43,11 +43,25 @@ export default function useShoppingLists() {
     [setShoppingLists],
   );
 
+  const reorderItems = useCallback(
+    (listId, ids) => {
+      setShoppingLists((prev) =>
+        prev.map((l) =>
+          l.id === listId
+            ? { ...l, items: ids.map((id) => l.items.find((i) => i.id === id)) }
+            : l,
+        ),
+      );
+    },
+    [setShoppingLists],
+  );
+
   return {
     shoppingLists,
     addList,
     removeList,
     addItem,
     removeItem,
+    reorderItems,
   };
 }

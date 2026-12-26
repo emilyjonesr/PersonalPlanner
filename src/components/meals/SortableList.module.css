@@ -1,0 +1,4 @@
+.dragHandle {
+  composes: dragHandle from '../habits/HabitList.module.css';
+  margin-right: 8px;
+}

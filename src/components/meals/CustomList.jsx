@@ -1,7 +1,8 @@
 import { useState } from 'react';
+import SortableList from './SortableList';
 import styles from './CustomList.module.css';
 
-export default function CustomList({ list, onAddItem, onRemoveItem, onRemoveList }) {
+export default function CustomList({ list, onAddItem, onRemoveItem, onReorderItems, onRemoveList }) {
   const [newItem, setNewItem] = useState('');
 
   const handleAdd = (e) => {
@@ -21,16 +22,20 @@ export default function CustomList({ list, onAddItem, onRemoveItem, onRemoveList
       {list.items.length === 0 && (
         <p className={styles.empty}>No items yet — add one below</p>
       )}
-      <ul className={styles.list}>
-        {list.items.map((item) => (
-          <li key={item.id} className={styles.item}>
-            <span>{item.name}</span>
+      <SortableList
+        items={list.items}
+        onReorder={(ids) => onReorderItems(list.id, ids)}
+        className={styles.list}
+        itemClassName={styles.item}
+        renderItem={(item) => (
+          <>
+            <span className={styles.name}>{item.name}</span>
             <button className={styles.removeBtn} onClick={() => onRemoveItem(list.id, item.id)}>
               ✕
             </button>
-          </li>
-        ))}
-      </ul>
+          </>
+        )}
+      />
       <form onSubmit={handleAdd} className={styles.addForm}>
         <input
           type="text"

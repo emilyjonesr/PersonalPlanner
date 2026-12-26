@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { DAYS } from '../../hooks/useMeals';
 import Modal from '../common/Modal';
+import { MEAT_TAGS, BASE_TAGS } from './RecipeForm';
 import styles from './MealPlanWeek.module.css';
 
 export default function MealPlanWeek({ plan, recipes, assignMeal, clearMeal }) {
@@ -21,7 +22,11 @@ export default function MealPlanWeek({ plan, recipes, assignMeal, clearMeal }) {
                 <span className={styles.slotLabel}>{slot}</span>
                 {recipe ? (
                   <div className={styles.assigned}>
-                    <span>{recipe.name}</span>
+                    <span>
+                      {recipe.name}{' '}
+                      {MEAT_TAGS.find((t) => t.value === recipe.tags?.meat)?.icon}
+                      {BASE_TAGS.find((t) => t.value === recipe.tags?.base)?.icon}
+                    </span>
                     <button onClick={() => clearMeal(day, slot)}>✕</button>
                   </div>
                 ) : (

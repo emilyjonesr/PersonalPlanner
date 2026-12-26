@@ -1,10 +1,12 @@
 import { useState } from 'react';
+import SortableList from './SortableList';
 import styles from './GroceryList.module.css';
 
 export default function GroceryList({
   groceryList,
   removeGroceryItem,
   addGroceryItem,
+  reorderGroceryItems,
 }) {
   const [newItem, setNewItem] = useState('');
 
@@ -22,10 +24,14 @@ export default function GroceryList({
           No items — assign meals in the Plan view first
         </p>
       )}
-      <ul className={styles.list}>
-        {groceryList.map((item, i) => (
-          <li key={item.id || i} className={styles.item}>
-            <span>
+      <SortableList
+        items={groceryList}
+        onReorder={reorderGroceryItems}
+        className={styles.list}
+        itemClassName={styles.item}
+        renderItem={(item) => (
+          <>
+            <span className={styles.name}>
               {item.name}
               {item.qty ? ` (${item.qty}${item.unit ? ` ${item.unit}` : ''})` : ''}
             </span>
@@ -35,9 +41,9 @@ export default function GroceryList({
             >
               ✕
             </button>
-          </li>
-        ))}
-      </ul>
+          </>
+        )}
+      />
       <form onSubmit={handleAdd} className={styles.addForm}>
         <input
           type="text"

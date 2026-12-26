@@ -54,12 +54,14 @@ export default function ShoppingPage() {
           groceryList={meals.groceryList}
           removeGroceryItem={meals.removeGroceryItem}
           addGroceryItem={meals.addGroceryItem}
+          reorderGroceryItems={meals.reorderGroceryItems}
         />
       ) : activeCustom ? (
         <CustomList
           list={activeCustom}
           onAddItem={lists.addItem}
           onRemoveItem={lists.removeItem}
+          onReorderItems={lists.reorderItems}
           onRemoveList={(id) => {
             lists.removeList(id);
             setActiveList(GROCERIES_ID);
